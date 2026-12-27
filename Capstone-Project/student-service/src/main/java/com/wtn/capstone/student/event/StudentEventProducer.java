@@ -1,5 +1,4 @@
 package com.wtn.capstone.student.event;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,7 +24,7 @@ public class StudentEventProducer {
                         else log.info("Published STUDENT_REGISTERED for student {} to topic {}",
                                 event.studentId(), topic);
                     });
-        } catch (JsonProcessingException e) {
+        } catch (Exception e) {
             log.error("Could not serialize student event", e);
         }
     }
